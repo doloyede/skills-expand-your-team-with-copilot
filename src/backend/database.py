@@ -30,6 +30,15 @@ def init_database():
         {"$setOnInsert": initial_activities["Manga Maniacs"]},
         upsert=True
     )
+    activities_collection.update_one(
+        {"_id": "Manga Maniacs"},
+        {"$set": {
+            "schedule": initial_activities["Manga Maniacs"]["schedule"],
+            "schedule_details.days": initial_activities["Manga Maniacs"]["schedule_details"]["days"],
+            "schedule_details.start_time": initial_activities["Manga Maniacs"]["schedule_details"]["start_time"],
+            "max_participants": initial_activities["Manga Maniacs"]["max_participants"]
+        }}
+    )
             
     # Initialize teacher accounts if empty
     if teachers_collection.count_documents({}) == 0:
@@ -40,12 +49,12 @@ def init_database():
 initial_activities = {
     "Manga Maniacs": {
         "description": "Dive into the action-packed worlds of Japanese manga! Meet unforgettable heroes, follow epic adventures, and share your favorite graphic novels with fellow fans.",
-        "schedule": "Tuesdays, 7:00 PM",
+        "schedule": "Tuesdays, 5:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],
-            "start_time": "19:00"
+            "start_time": "17:00"
         },
-        "max_participants": 15,
+        "max_participants": 25,
         "participants": []
     },
     "Chess Club": {
